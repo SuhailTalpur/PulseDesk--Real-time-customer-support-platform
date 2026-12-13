@@ -1,0 +1,6 @@
+{
+  "name": "PulseDesk",
+  "description": "Real-time customer support platform with live ticketing, agent collaboration, analytics, and embeddable chat widget.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
