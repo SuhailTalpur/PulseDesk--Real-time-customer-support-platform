@@ -226,7 +226,7 @@ export const AgentWorkspaceView: React.FC = () => {
               )}
             </div>
 
-            <div className="lg:col-span-8 h-full">
+            <div className="lg:col-span-8 h-full min-h-0">
               {activeTicket ? (
                 <TicketConversationPanel
                   ticket={activeTicket}

@@ -62,11 +62,11 @@ export const TeamChatView: React.FC<TeamChatViewProps> = ({ org }) => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-170px)] min-h-[520px]">
       {/* Chat Pane */}
-      <div className="lg:col-span-9 flex flex-col bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="lg:col-span-9 flex flex-col bg-white border border-purple-100 rounded-xl overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">Team Collaboration Channel</h2>
-            <p className="text-xs text-slate-500">Internal discussions for {org.name}</p>
+            <h2 className="text-lg font-bold text-slate-900">Team Collaboration Channel</h2>
+            
           </div>
           <span className="text-xs text-slate-500 tabular-nums">
             {org.members.filter((m) => m.online).length} of {org.members.length} online
@@ -95,8 +95,8 @@ export const TeamChatView: React.FC<TeamChatViewProps> = ({ org }) => {
                   <div
                     className={`max-w-[78%] rounded-xl px-4 py-2.5 text-sm border ${
                       mine
-                        ? 'bg-blue-600 border-blue-600 text-white'
-                        : 'bg-white border-slate-200 text-slate-900'
+                        ? 'bg-purple-600 border-purple-600 text-white'
+                        : 'bg-slate-200 border-slate-200 text-black'
                     }`}
                   >
                     {msg.body && <p className="whitespace-pre-wrap break-words">{msg.body}</p>}
@@ -176,7 +176,7 @@ export const TeamChatView: React.FC<TeamChatViewProps> = ({ org }) => {
               type="button"
               disabled={uploading}
               onClick={() => fileRef.current?.click()}
-              className="p-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-600 cursor-pointer"
+              className="p-2.5 rounded-lg border border-slate-600 bg-white hover:bg-purple-50 text-slate-600 cursor-pointer"
             >
               <Paperclip className="w-4 h-4" />
             </button>
@@ -185,12 +185,12 @@ export const TeamChatView: React.FC<TeamChatViewProps> = ({ org }) => {
               value={body}
               onChange={(e) => setBody(e.target.value)}
               placeholder="Message your support team..."
-              className="flex-1 px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+              className="flex-1 px-3 py-2 text-sm bg-white border border-slate-500 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600"
             />
             <button
               type="submit"
               disabled={sending || uploading || (!body.trim() && attachments.length === 0)}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-medium rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white text-sm font-medium rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Send</span>
@@ -200,7 +200,7 @@ export const TeamChatView: React.FC<TeamChatViewProps> = ({ org }) => {
       </div>
 
       {/* Members Sidebar */}
-      <div className="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-4 flex flex-col">
+      <div className="lg:col-span-3 bg-white border border-purple-100 rounded-xl p-4 flex flex-col">
         <h3 className="text-sm font-semibold text-slate-900 pb-3 border-b border-slate-200">
           Team Members ({org.members.length})
         </h3>
@@ -208,7 +208,7 @@ export const TeamChatView: React.FC<TeamChatViewProps> = ({ org }) => {
           {org.members.map((m) => (
             <div key={m.userId} className="flex items-center justify-between gap-2 py-1.5">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-slate-900 truncate">{m.name}</p>
+                <p className="text-sm font-medium text-slate-900 truncate">{m.name}</p>
                 <p className="text-[11px] text-slate-500 capitalize">{m.role}</p>
               </div>
               <span

@@ -1,8 +1,36 @@
-# PulseDesk — Real-Time Customer Support Platform
+<div align="center">
 
-PulseDesk is a full-stack, real-time customer support platform built with **React + Vite + Tailwind CSS**, **Node.js + Express**, **Socket.IO**, **MongoDB Atlas (Mongoose)**, **Zustand**, **Axios**, **Cloudinary**, and **Recharts**. It supports role-based workflows for **Organization Admins**, **Individual Agents**, and **External Support Seekers** via an embeddable JavaScript live chat widget.
+# PulseDesk
+
+### Real-time customer support, collaboration, and analytics in one workspace
+
+[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white)](https://socket.io/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+
+<br />
+
+PulseDesk gives support teams a shared command center for ticket management,
+live agent conversations, internal collaboration, customer feedback, and SLA analytics.
+
+[Key Features](#key-workflows) • [Screenshots](#screenshots) • [API](#rest-api-documentation) • [Local Setup](#running-locally)
+
+</div>
 
 ---
+
+## Why PulseDesk?
+
+| Workspace | What it enables |
+|:---|:---|
+| **Organization Admin** | Live KPIs, ticket assignment, agent management, analytics, audit logs, and widget configuration |
+| **Support Agent** | Personal performance, organization invitations, real-time ticket conversations, and presence |
+| **Support Seeker** | Embeddable chat, file attachments, live responses, resolved-ticket status, and CSAT feedback |
+
+PulseDesk combines **React + Vite + Tailwind CSS**, **Node.js + Express**, **Socket.IO**, **MongoDB Atlas (Mongoose)**, **Zustand**, **Axios**, **Cloudinary**, and **Recharts**. Authentication can run through **JWT**, **Google OAuth**, or **Clerk**.
 
 ## System Architecture
 
@@ -69,15 +97,32 @@ Visitors can open a ticket, upload screenshots/documents, chat live with agents 
 
 ## Screenshots
 
-### Admin Analytics & Dashboard
-![PulseDesk Admin Dashboard](src/assets/images/pulsedesk_admin_dashboard_1797170055245.jpg)
-
-### Agent Workspace & Live Chat Widget
-![PulseDesk Agent Live Chat](src/assets/images/pulsedesk_agent_live_chat_1797170054661.jpg)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Admin Dashboard</strong><br /><br />
+      <img src="src/assets/images/dashboard.JPG" alt="PulseDesk admin dashboard" />
+    </td>
+    <td align="center" width="50%">
+      <strong>Ticket Workspace</strong><br /><br />
+      <img src="src/assets/images/tickets.JPG" alt="PulseDesk ticket workspace" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Analytics & Performance</strong><br /><br />
+      <img src="src/assets/images/analytics.JPG" alt="PulseDesk analytics dashboard" />
+    </td>
+    <td align="center" width="50%">
+      <strong>Embeddable Live Chat Widget</strong><br /><br />
+      <img src="src/assets/images/embeded%20Widget.JPG" alt="PulseDesk embeddable live chat widget" />
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Environment Variables (`.env.example`)
+## Environment Variables
 
 ```env
 # APP_URL: Public URL where PulseDesk is hosted
@@ -99,7 +144,7 @@ CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
 ```
 
-For local development, copy `.env.example` to `.env` in the project root (`Copy-Item .env.example .env` in PowerShell) and fill in the values. The server loads `.env`; it does not load `.env.example`. To enable Google sign-in, set both Google credentials and add `http://localhost:3000/api/auth/google/callback` as an authorized redirect URI in Google Cloud, then restart the server. Keep real credentials out of `.env.example`.
+For local development, create a `.env` file in the project root (for example, `New-Item .env` in PowerShell) and fill in the values above. The server loads `.env` automatically. To enable Google sign-in, set both Google credentials and add `http://localhost:3000/api/auth/google/callback` as an authorized redirect URI in Google Cloud, then restart the server. Keep real credentials out of committed files.
 
 > **Note:** When `MONGODB_URI` or `CLOUDINARY_*` are omitted in local development, PulseDesk automatically persists data to `.pulsedesk-data/store.json` and uploaded files to `/uploads` with no sample/seed data injected.
 

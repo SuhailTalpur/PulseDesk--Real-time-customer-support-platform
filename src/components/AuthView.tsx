@@ -79,185 +79,230 @@ export const AuthView: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      <header className="border-b border-slate-200 bg-white px-6 py-4">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-8">
-          <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center">
-              <MessageSquare className="w-4 h-4" />
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-white via-violet-50/70 to-purple-100/80 text-slate-900">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute -left-32 top-16 h-80 w-80 rounded-full bg-purple-200/50 blur-3xl animate-[pulse_9s_ease-in-out_infinite] motion-reduce:animate-none" />
+        <div className="absolute -right-24 top-1/4 h-96 w-96 rounded-full bg-violet-200/50 blur-3xl animate-[pulse_11s_ease-in-out_infinite] motion-reduce:animate-none" />
+        <div className="absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-fuchsia-100/70 blur-3xl animate-[pulse_13s_ease-in-out_infinite] motion-reduce:animate-none" />
+      </div>
+
+      <header className="relative z-10 border-b border-purple-100/70 bg-white/65 px-5 py-4 backdrop-blur-xl sm:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-8">
+          <div className="flex shrink-0 items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-violet-700 text-white shadow-lg shadow-purple-600/20">
+              <MessageSquare className="h-5 w-5" />
             </div>
             <span className="text-lg font-bold tracking-tight text-slate-900">PulseDesk</span>
           </div>
-          <div className="flex items-center gap-4 text-sm text-slate-500">
-            <span className="hidden sm:inline">Real-Time Customer Support Platform</span>
+          <div className="hidden items-center gap-2 text-sm font-medium text-slate-500 sm:flex">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.12)]" />
+            Real-Time Customer Support Platform
           </div>
         </div>
       </header>
 
-      <main className="flex-1 flex items-center justify-center px-6 py-12">
-        <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="space-y-3">
-              <p className="text-sm font-medium text-blue-600">Support Operations Workspace</p>
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 text-balance leading-tight">
-                Real-time ticketing, team collaboration, and live customer chat.
+      <main className="relative z-10 flex flex-1 items-center justify-center px-5 py-10 sm:px-8 sm:py-14">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="space-y-8 lg:col-span-6">
+            <div className="space-y-5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-purple-200/80 bg-white/75 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-purple-700 shadow-sm shadow-purple-950/[0.03] backdrop-blur">
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-500" />
+                Support Operations Workspace
+              </div>
+              <h1 className="max-w-2xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 text-balance sm:text-5xl lg:text-6xl">
+                Better conversations.
+                <span className="mt-1 block bg-gradient-to-r from-purple-700 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
+                  Happier customers.
+                </span>
               </h1>
-              <p className="text-base text-slate-600 leading-relaxed max-w-lg">
-                Sign in to launch a support organization as an administrator or join an existing team as an
-                individual agent with live presence, ticket routing, and embeddable web chat.
+              <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                Real-time ticketing, team collaboration, and live customer chat—all in one calm, connected workspace.
+                Sign in as an administrator or join your team as an agent.
               </p>
             </div>
 
-            <div className="border-t border-slate-200 pt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <h3 className="text-sm font-semibold text-slate-900">Individual Agents</h3>
-                <p className="mt-1 text-sm text-slate-600">
-                  Accept organization invitations, go online in joined workspaces, collaborate on ticket threads,
-                  and track response performance.
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="group rounded-2xl border border-white/90 bg-white/65 p-5 shadow-sm shadow-purple-950/[0.04] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-purple-200 hover:bg-white/90 hover:shadow-lg hover:shadow-purple-900/[0.07]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-purple-100 text-purple-700 transition-colors group-hover:bg-purple-600 group-hover:text-white">
+                  <UserIcon className="h-5 w-5" />
+                </div>
+                <h3 className="text-sm font-semibold text-slate-900">For individual agents</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Join workspaces, collaborate on ticket threads, and track your response performance.
                 </p>
               </div>
-              <div>
-                <h3 className="text-sm font-semibold text-slate-900">Organization Admins</h3>
-                <p className="mt-1 text-sm text-slate-600">
-                  Assign tickets, invite and manage agents, monitor SLA and CSAT analytics, and deploy the
-                  embeddable chat widget.
+              <div className="group rounded-2xl border border-white/90 bg-white/65 p-5 shadow-sm shadow-purple-950/[0.04] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-purple-200 hover:bg-white/90 hover:shadow-lg hover:shadow-purple-900/[0.07]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700 transition-colors group-hover:bg-violet-600 group-hover:text-white">
+                  <MessageSquare className="h-5 w-5" />
+                </div>
+                <h3 className="text-sm font-semibold text-slate-900">For organization admins</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Manage your team, monitor service quality, and bring support to your website.
                 </p>
               </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-slate-500">
+              <span className="inline-flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-purple-600" />
+                Secure workspace access
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
+                Real-time collaboration
+              </span>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 max-w-md mx-auto">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
-                <div>
-                  <h2 className="text-xl font-semibold text-slate-900">
-                    {mode === 'login' ? 'Sign in to PulseDesk' : 'Create your account'}
-                  </h2>
-                  <p className="text-xs text-slate-500 mt-1">
-                    {authConfig.clerkEnabled
-                      ? 'Clerk, Google OAuth, and JWT email sign-in enabled'
-                      : 'Secured with JWT authentication and Google OAuth'}
-                  </p>
-                </div>
-              </div>
+            <div className="relative mx-auto w-full max-w-[480px]">
+              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-purple-300/40 via-white/20 to-violet-300/40 blur-xl" />
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-white/90 bg-white/85 p-6 shadow-[0_24px_80px_-28px_rgba(88,28,135,0.32)] ring-1 ring-purple-100/70 backdrop-blur-2xl transition duration-500 sm:p-9">
+                <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-gradient-to-br from-purple-100/70 to-transparent blur-2xl" />
 
-              <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg mb-5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode('login');
-                    setError(null);
-                  }}
-                  className={`flex-1 py-2 px-3 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                    mode === 'login' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  Sign In
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode('register');
-                    setError(null);
-                  }}
-                  className={`flex-1 py-2 px-3 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                    mode === 'register'
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  Create Account
-                </button>
-              </div>
-
-              {error && (
-                <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
-                  {error}
-                </div>
-              )}
-
-              {infoMsg && (
-                <div className="mb-4 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
-                  {infoMsg}
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {mode === 'register' && (
+                <div className="relative mb-7 flex items-start justify-between gap-4 border-b border-purple-100/80 pb-5">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1.5">Full Name</label>
-                    <div className="relative">
-                      <UserIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                      <input
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Alex Morgan"
-                        className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                      />
-                    </div>
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-purple-600">
+                      Welcome to PulseDesk
+                    </p>
+                    <h2 className="text-2xl font-bold tracking-tight text-slate-950">
+                      {mode === 'login' ? 'Sign in to your account' : 'Create your account'}
+                    </h2>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                      {authConfig.clerkEnabled
+                        ? 'Clerk, Google OAuth, and JWT email sign-in enabled'
+                        : 'Secured with JWT authentication and Google OAuth'}
+                    </p>
+                  </div>
+                  <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-purple-50 text-purple-700 sm:flex">
+                    <ShieldCheck className="h-5 w-5" />
+                  </div>
+                </div>
+
+                <div className="relative mb-6 flex items-center gap-1 rounded-xl border border-purple-100 bg-purple-50/75 p-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('login');
+                      setError(null);
+                    }}
+                    className={`flex-1 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
+                      mode === 'login'
+                        ? 'bg-white text-purple-800 shadow-sm ring-1 ring-purple-100'
+                        : 'text-slate-500 hover:text-purple-800'
+                    }`}
+                  >
+                    Sign In
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('register');
+                      setError(null);
+                    }}
+                    className={`flex-1 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
+                      mode === 'register'
+                        ? 'bg-white text-purple-800 shadow-sm ring-1 ring-purple-100'
+                        : 'text-slate-500 hover:text-purple-800'
+                    }`}
+                  >
+                    Create Account
+                  </button>
+                </div>
+
+                {error && (
+                  <div className="mb-4 rounded-xl border border-red-200 bg-red-50/90 p-3.5 text-xs leading-relaxed text-red-700">
+                    {error}
                   </div>
                 )}
 
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">Email Address</label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@company.com"
-                      className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                    />
+                {infoMsg && (
+                  <div className="mb-4 rounded-xl border border-purple-200 bg-purple-50/90 p-3.5 text-xs leading-relaxed text-purple-800">
+                    {infoMsg}
                   </div>
-                </div>
+                )}
 
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">Password</label>
-                  <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="password"
-                      required
-                      minLength={6}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Minimum 6 characters"
-                      className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                    />
+                <form onSubmit={handleSubmit} className="relative space-y-4">
+                  {mode === 'register' && (
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-slate-700">Full Name</label>
+                      <div className="relative">
+                        <UserIcon className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-purple-400" />
+                        <input
+                          type="text"
+                          required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Alex Morgan"
+                          className="w-full rounded-xl border border-slate-200 bg-white/80 py-3 pl-10 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-purple-200 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-700">Email Address</label>
+                    <div className="relative">
+                      <Mail className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-purple-400" />
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@company.com"
+                        className="w-full rounded-xl border border-slate-200 bg-white/80 py-3 pl-10 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-purple-200 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-700">Password</label>
+                    <div className="relative">
+                      <Lock className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-purple-400" />
+                      <input
+                        type="password"
+                        required
+                        minLength={6}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Minimum 6 characters"
+                        className="w-full rounded-xl border border-slate-200 bg-white/80 py-3 pl-10 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-purple-200 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="group mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-700 via-purple-600 to-violet-600 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-purple-700/20 transition duration-200 hover:-translate-y-0.5 hover:from-purple-800 hover:via-purple-700 hover:to-violet-700 hover:shadow-xl hover:shadow-purple-700/25 focus:outline-none focus:ring-4 focus:ring-purple-500/25 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <span>{loading ? 'Authenticating...' : mode === 'login' ? 'Sign In' : 'Create Account'}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                </form>
+
+                <div className="relative my-5">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-purple-100" />
+                  </div>
+                  <div className="relative flex justify-center text-xs">
+                    <span className="bg-white px-3 text-slate-400">or continue with</span>
                   </div>
                 </div>
 
                 <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  type="button"
+                  onClick={handleGoogleSignIn}
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-purple-200 bg-white/80 px-4 py-3 text-sm font-semibold text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:border-purple-300 hover:bg-purple-50/70 hover:text-purple-900 hover:shadow-md hover:shadow-purple-950/[0.05] focus:outline-none focus:ring-4 focus:ring-purple-500/10"
                 >
-                  <span>{loading ? 'Authenticating...' : mode === 'login' ? 'Sign In' : 'Create Account'}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ShieldCheck className="h-4 w-4 text-purple-600" />
+                  <span>Continue with Google OAuth</span>
                 </button>
-              </form>
 
-              <div className="relative my-5">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-slate-200" />
-                </div>
-                <div className="relative flex justify-center text-xs">
-                  <span className="bg-white px-2 text-slate-500">or continue with</span>
-                </div>
+                <p className="mt-5 text-center text-[11px] leading-relaxed text-slate-400">
+                  By continuing, you agree to keep your workspace secure and your team connected.
+                </p>
               </div>
-
-              <button
-                type="button"
-                onClick={handleGoogleSignIn}
-                className="w-full py-2.5 px-4 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <ShieldCheck className="w-4 h-4 text-slate-600" />
-                <span>Continue with Google OAuth</span>
-              </button>
             </div>
           </div>
         </div>

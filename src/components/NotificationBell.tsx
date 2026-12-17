@@ -22,7 +22,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ onSelectNoti
       >
         <Bell className="w-4 h-4" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-blue-600 text-white text-[10px] font-semibold tabular-nums flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-purple-600 text-white text-[10px] font-semibold tabular-nums flex items-center justify-center">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -31,14 +31,14 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ onSelectNoti
       {open && (
         <>
           <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-xl shadow-lg z-40 overflow-hidden">
-            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
-              <span className="text-sm font-semibold text-slate-900">Notifications</span>
+          <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-purple-500 rounded-xl shadow-lg z-40 overflow-hidden">
+            <div className="px-4 py-3 border-b border-slate-300 flex items-center justify-between">
+              <span className="text-sm font-semibold text-purple-900">Notifications</span>
               {unreadCount > 0 && (
                 <button
                   type="button"
                   onClick={() => markNotificationsRead()}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-purple-600 hover:text-purple-700 cursor-pointer"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Mark all read</span>
@@ -59,7 +59,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ onSelectNoti
                       setOpen(false);
                       onSelectNotification?.(n.linkId, n.type, n.orgId);
                     }}
-                    className={`w-full text-left px-4 py-3 hover:bg-slate-50 transition-colors cursor-pointer ${
+                    className={`w-full text-left px-4 py-3 hover:bg-purple-50 transition-colors cursor-pointer ${
                       !n.read ? 'bg-blue-50/40' : ''
                     }`}
                   >
