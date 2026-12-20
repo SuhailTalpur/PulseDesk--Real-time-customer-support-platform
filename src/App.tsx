@@ -11,9 +11,11 @@ import {
   LogOut,
   Menu,
   MessageSquare,
+  Moon,
   Plus,
   Settings,
   Sparkles,
+  Sun,
   Users,
   X,
 } from 'lucide-react';
@@ -24,6 +26,86 @@ import { AdminDashboardView, AdminTab } from './components/AdminDashboardView';
 import { AgentWorkspaceView } from './components/AgentWorkspaceView';
 import { NotificationBell } from './components/NotificationBell';
 import { WidgetEmbedView } from './components/WidgetEmbedView';
+
+function SettingsView({
+  theme,
+  accountMode,
+  onThemeChange,
+  onSwitchMode,
+}: {
+  theme: 'light' | 'dark';
+  accountMode: 'admin' | 'agent';
+  onThemeChange: (theme: 'light' | 'dark') => void;
+  onSwitchMode: (mode: 'admin' | 'agent') => void;
+}) {
+  return (
+    <section className="max-w-3xl space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900">Settings</h1>
+        <p className="mt-1 text-sm text-slate-500">Customize your PulseDesk experience.</p>
+      </div>
+
+      <div className="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm shadow-purple-950/[0.03]">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+            {theme === 'dark' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+          </div>
+          <div>
+            <h2 className="text-sm font-bold text-slate-900">Appearance</h2>
+            <p className="mt-1 text-xs text-slate-500">Choose a light or dark theme for the dashboard.</p>
+          </div>
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          {([
+            { id: 'light', label: 'Light', icon: Sun },
+            { id: 'dark', label: 'Dark', icon: Moon },
+          ] as const).map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onThemeChange(id)}
+              aria-pressed={theme === id}
+              className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
+                theme === id
+                  ? 'border-purple-500 bg-purple-50 text-purple-800 ring-2 ring-purple-500/15'
+                  : 'border-slate-200 bg-white text-slate-600 hover:border-purple-200 hover:bg-purple-50/50'
+              }`}
+            >
+              <Icon className="h-4 w-4" />
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm shadow-purple-950/[0.03]">
+        <h2 className="text-sm font-bold text-slate-900">Workspace</h2>
+        <p className="mt-1 text-xs text-slate-500">Switch between your admin and agent workspaces.</p>
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          {([
+            { id: 'agent', label: 'Agent', icon: Headphones },
+            { id: 'admin', label: 'Admin', icon: Building2 },
+          ] as const).map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onSwitchMode(id)}
+              aria-pressed={accountMode === id}
+              className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
+                accountMode === id
+                  ? 'border-purple-500 bg-purple-50 text-purple-800 ring-2 ring-purple-500/15'
+                  : 'border-slate-200 bg-white text-slate-600 hover:border-purple-200 hover:bg-purple-50/50'
+              }`}
+            >
+              <Icon className="h-4 w-4" />
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function App() {
   // Dedicated iframe embed route: /widget-embed?org=<ORG_ID>
@@ -60,12 +142,19 @@ export default function App() {
   const [widgetTestOrgId, setWidgetTestOrgId] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    window.localStorage.getItem('pulsedesk-theme') === 'dark' ? 'dark' : 'light'
+  );
 
   useEffect(() => {
     bootstrap();
   }, [bootstrap]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem('pulsedesk-theme', theme);
+  }, [theme]);
 
   // Automatically enter first owned admin org if user is in admin mode and none selected
   useEffect(() => {
@@ -109,6 +198,7 @@ export default function App() {
 
   const handleSwitchMode = async (nextMode: 'agent' | 'admin') => {
     setMobileSidebarOpen(false);
+    setAdminTab('overview');
     leaveOrgWorkspace();
     await updateProfile({ accountMode: nextMode });
     if (nextMode === 'admin' && adminOrgs.length > 0) {
@@ -144,6 +234,11 @@ export default function App() {
     { id: 'activity', label: 'Activity Logs', icon: Activity },
     { id: 'widget', label: 'Live Chat Widget', icon: Code2 },
   ];
+
+  const openSettings = () => {
+    setAdminTab('settings');
+    setMobileSidebarOpen(false);
+  };
 
   const toggleSidebar = () => {
     if (window.matchMedia('(min-width: 768px)').matches) {
@@ -187,60 +282,6 @@ export default function App() {
             >
               <X className="h-4 w-4" />
             </button>
-          </div>
-
-          <div className="p-4 border-b border-purple-100/80">
-            <button
-              type="button"
-              onClick={() => setSettingsOpen((open) => !open)}
-              aria-expanded={settingsOpen}
-              className="w-full flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-purple-50 hover:text-purple-900"
-            >
-              <span className="inline-flex items-center gap-2.5">
-                <Settings className="h-4 w-4 text-purple-500" />
-                Settings
-              </span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 text-purple-500 transition-transform ${
-                  settingsOpen ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            {settingsOpen && (
-              <div className="mt-3 space-y-2 rounded-xl border border-purple-100 bg-purple-50/70 p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-purple-900/50">
-                  Admin / Agent switch
-                </p>
-                <div className="grid grid-cols-2 gap-1 rounded-xl border border-purple-100 bg-white p-1">
-                  <button
-                    type="button"
-                    onClick={() => handleSwitchMode('agent')}
-                    aria-pressed={user.accountMode === 'agent'}
-                    className={`flex items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition-all ${
-                      user.accountMode === 'agent'
-                        ? 'bg-gradient-to-r from-purple-600 to-violet-600 text-white shadow-xs shadow-purple-600/20'
-                        : 'text-purple-900/65 hover:text-purple-950'
-                    }`}
-                  >
-                    <Headphones className="h-3.5 w-3.5" />
-                    Agent
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSwitchMode('admin')}
-                    aria-pressed={user.accountMode === 'admin'}
-                    className={`flex items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition-all ${
-                      user.accountMode === 'admin'
-                        ? 'bg-gradient-to-r from-purple-600 to-violet-600 text-white shadow-xs shadow-purple-600/20'
-                        : 'text-purple-900/65 hover:text-purple-950'
-                    }`}
-                  >
-                    <Building2 className="h-3.5 w-3.5" />
-                    Admin
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
 
           {user.accountMode === 'admin' && (
@@ -300,6 +341,22 @@ export default function App() {
               )}
             </div>
           )}
+
+          <div className="px-4 pb-4">
+            <button
+              type="button"
+              onClick={openSettings}
+              aria-current={adminTab === 'settings' ? 'page' : undefined}
+              className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+                adminTab === 'settings'
+                  ? 'bg-gradient-to-r from-purple-600 to-violet-600 text-white shadow-sm shadow-purple-600/20'
+                  : 'text-slate-600 hover:bg-purple-50/80 hover:text-purple-900'
+              }`}
+            >
+              <Settings className={`w-4 h-4 shrink-0 ${adminTab === 'settings' ? 'text-white' : 'text-purple-500'}`} />
+              <span>Settings</span>
+            </button>
+          </div>
         </div>
 
         {/* Account Footer */}
@@ -423,7 +480,7 @@ export default function App() {
             >
               <Menu className="h-4 w-4" />
             </button>
-            <span className="md:hidden text-base font-extrabold text-purple-950">PulseDesk</span>
+            <span className="text-base font-extrabold text-purple-950">PulseDesk</span>
             <div className="text-sm font-semibold text-slate-700 truncate flex items-center gap-2">
               {user.accountMode === 'admin' ? (
                 activeAdminOrg ? (
@@ -431,17 +488,21 @@ export default function App() {
                     <span className="text-purple-950 font-bold">{activeAdminOrg.name}</span>
                     <span className="text-purple-300">/</span>
                     <span className="text-purple-700 bg-purple-50 border border-purple-100 px-2.5 py-0.5 rounded-full text-xs font-semibold">
-                      {adminNavItems.find((i) => i.id === adminTab)?.label || 'Dashboard'}
+                      {adminTab === 'settings' ? 'Settings' : adminNavItems.find((i) => i.id === adminTab)?.label || 'Dashboard'}
                     </span>
                   </>
                 ) : (
-                  'Admin Console'
+                  adminTab === 'settings' ? 'Settings' : 'Admin Console'
                 )
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-purple-950 font-bold">
-                  <Sparkles className="w-4 h-4 text-purple-600" />
-                  <span>Individual Agent Portal</span>
-                </span>
+                adminTab === 'settings' ? (
+                  <span className="text-purple-950 font-bold">Settings</span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-purple-950 font-bold">
+                    <Sparkles className="w-4 h-4 text-purple-600" />
+                    <span>Individual Agent Portal</span>
+                  </span>
+                )
               )}
             </div>
           </div>
@@ -478,11 +539,29 @@ export default function App() {
                 {item.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={openSettings}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap transition-colors ${
+                adminTab === 'settings'
+                  ? 'bg-gradient-to-r from-purple-600 to-violet-600 text-white shadow-xs'
+                  : 'bg-purple-50/70 text-purple-900/75 hover:bg-purple-100/70'
+              }`}
+            >
+              Settings
+            </button>
           </div>
         )}
 
         <main className="flex-1 p-6 max-w-7xl w-full mx-auto">
-          {user.accountMode === 'agent' ? (
+          {adminTab === 'settings' ? (
+            <SettingsView
+              theme={theme}
+              accountMode={user.accountMode}
+              onThemeChange={setTheme}
+              onSwitchMode={handleSwitchMode}
+            />
+          ) : user.accountMode === 'agent' ? (
             <AgentWorkspaceView />
           ) : activeAdminOrg ? (
             <AdminDashboardView

@@ -37,7 +37,7 @@ import { AgentPerformanceStats, Invitation, Organization, TicketPriority } from 
 import { TicketConversationPanel } from './TicketConversationPanel';
 import { TeamChatView } from './TeamChatView';
 
-export type AdminTab = 'overview' | 'tickets' | 'agents' | 'team_chat' | 'analytics' | 'activity' | 'widget';
+export type AdminTab = 'overview' | 'tickets' | 'agents' | 'team_chat' | 'analytics' | 'activity' | 'widget' | 'settings';
 
 interface AdminDashboardViewProps {
   org: Organization;

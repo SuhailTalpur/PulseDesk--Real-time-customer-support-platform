@@ -1,38 +1,138 @@
 <div align="center">
 
-# PulseDesk
-
-### Real-time customer support, collaboration, and analytics in one workspace
-
-[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white)](https://socket.io/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+<img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:6366F1,50:8B5CF6,100:06B6D4&text=PulseDesk&fontColor=ffffff&fontSize=64&fontAlignY=38&desc=Real-time%20support%20%E2%80%A2%20Team%20collaboration%20%E2%80%A2%20SLA%20analytics&descAlignY=60&descSize=18" alt="PulseDesk banner" width="100%" />
 
 <br />
 
-PulseDesk gives support teams a shared command center for ticket management,
-live agent conversations, internal collaboration, customer feedback, and SLA analytics.
+**The shared command center for modern support teams.**
+Live agent conversations, internal collaboration, customer feedback, and SLA analytics, all in one workspace.
 
-[Key Features](#key-workflows) • [Screenshots](#screenshots) • [API](#rest-api-documentation) • [Local Setup](#running-locally)
+<br />
+
+[![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white)](https://socket.io/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+
+<br />
+
+[**✨ Features**](#-features) &nbsp;•&nbsp;
+[**🖼️ Screenshots**](#️-screenshots) &nbsp;•&nbsp;
+[**🧩 Widget**](#-embeddable-chat-widget) &nbsp;•&nbsp;
+[**🏗️ Architecture**](#️-architecture) &nbsp;•&nbsp;
+[**📡 API**](#-rest-api) &nbsp;•&nbsp;
+[**⚡ Quick Start**](#-quick-start)
 
 </div>
 
+<br />
+
 ---
 
-## Why PulseDesk?
+## 🚀 Why PulseDesk?
 
-| Workspace | What it enables |
-|:---|:---|
-| **Organization Admin** | Live KPIs, ticket assignment, agent management, analytics, audit logs, and widget configuration |
-| **Support Agent** | Personal performance, organization invitations, real-time ticket conversations, and presence |
-| **Support Seeker** | Embeddable chat, file attachments, live responses, resolved-ticket status, and CSAT feedback |
+Three workspaces, one platform, all in real time.
 
-PulseDesk combines **React + Vite + Tailwind CSS**, **Node.js + Express**, **Socket.IO**, **MongoDB Atlas (Mongoose)**, **Zustand**, **Axios**, **Cloudinary**, and **Recharts**. Authentication can run through **JWT**, **Google OAuth**, or **Clerk**.
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🛡️ Organization Admin</h3>
+      Live KPIs, ticket assignment, agent management, analytics, audit logs, and widget configuration.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🎧 Support Agent</h3>
+      Personal performance, organization invitations, real-time ticket conversations, and live presence.
+    </td>
+    <td width="33%" valign="top">
+      <h3>💬 Support Seeker</h3>
+      Embeddable chat, file attachments, live responses, resolved-ticket status, and CSAT feedback.
+    </td>
+  </tr>
+</table>
 
-## System Architecture
+> [!TIP]
+> Sign in with **JWT email/password**, **Google OAuth**, or **Clerk**. Pick whichever fits your stack.
+
+---
+
+## ✨ Features
+
+### 🔐 Authentication & Onboarding
+- Sign in or register with **JWT Email/Password**, **Google OAuth**, or **Clerk** (when configured).
+- On first sign-in, choose your path:
+  - 🧑‍💻 **Individual Agent**: view personal metrics, accept or decline organization invites, and click any joined organization card to go **Online** and handle assigned tickets.
+  - 🏢 **Create Organization (Admin)**: configure your organization and launch the Admin Console.
+
+### 🛡️ Organization Admin
+
+| | Capability |
+|:--|:--|
+| 📊 **Dashboard** | Real-time KPIs (`Open Tickets`, `Resolved Tickets`, `Average Response Time`, `Satisfaction Rate`) and an active ticket queue with one-click agent assignment |
+| 🎫 **Ticket Management** | Search and filter by status (`open`, `resolved`), priority (`low`, `medium`, `high`, `urgent`), and date range. Assign agents, collaborate via internal notes, upload attachments, and resolve conversations |
+| 👥 **Agent Management** | Invite agents by email, inspect performance profiles, monitor live Online/Offline presence, and remove agents |
+| 📈 **Advanced Analytics** | Recharts visualizations for ticket volume (`opened` vs `resolved`), priority breakdown, SLA response/resolution times, and per-agent performance |
+| 💬 **Team Collaboration** | Real-time internal team chat channel with file attachments |
+| 🧾 **Activity Logs** | Chronological audit log of who changed what, and when |
+| 🧩 **Chat Widget** | Generate a ready-to-paste `<script>` tag and customize the welcome message and accent color |
+
+### 🎧 Individual Agent
+- **Profile & Metrics**: personal details plus live Average Response Time, Resolution Time, Resolution Rate, Ticket Volume, and CSAT.
+- **Invitations & Joined Orgs**: accept or decline invites, then click any organization card to go online.
+- **Ticket Handling**: reply in real time, attach screenshots/documents, invite additional org agents into the chat, and switch status between `Open` and `Resolved`.
+
+> [!NOTE]
+> Marking a ticket **Resolved** ends the customer conversation and clears it from the active Agent Tickets queue.
+
+---
+
+## 🖼️ Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>📊 Admin Dashboard</strong><br /><br />
+      <img src="src/assets/images/dashboard.JPG" alt="PulseDesk admin dashboard" />
+    </td>
+    <td align="center" width="50%">
+      <strong>🎫 Ticket Workspace</strong><br /><br />
+      <img src="src/assets/images/tickets.JPG" alt="PulseDesk ticket workspace" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>📈 Analytics & Performance</strong><br /><br />
+      <img src="src/assets/images/analytics.JPG" alt="PulseDesk analytics dashboard" />
+    </td>
+    <td align="center" width="50%">
+      <strong>🧩 Embeddable Live Chat Widget</strong><br /><br />
+      <img src="src/assets/images/embeded%20Widget.JPG" alt="PulseDesk embeddable live chat widget" />
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🧩 Embeddable Chat Widget
+
+Drop one line into any website and your visitors can talk to your team instantly.
+
+```html
+<script src="https://YOUR_APP_URL/widget.js" data-org="ORGANIZATION_ID" async></script>
+```
+
+Visitors can:
+
+- 🎟️ Open a ticket
+- 📎 Upload screenshots and documents
+- ⚡ Chat live with agents over WebSockets
+- ⭐ Submit a **1-5 CSAT rating** once their ticket is resolved
+
+---
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
@@ -62,70 +162,41 @@ flowchart LR
   REST --> Upload --> Cloudinary
 ```
 
+### 🧰 Tech Stack
+
+| Layer | Technologies |
+|:--|:--|
+| **Frontend** | React, Vite, TypeScript, Tailwind CSS, Zustand, Axios, Recharts |
+| **Backend** | Node.js, Express, Socket.IO, Multer |
+| **Database** | MongoDB Atlas (Mongoose) |
+| **Media** | Cloudinary (with local fallback) |
+| **Auth** | JWT, Google OAuth, Clerk |
+
 ---
 
-## Key Workflows
+## ⚡ Quick Start
 
-### 1. Authentication & Workspace Onboarding
-- Sign in or register via **JWT Email/Password**, **Google OAuth**, or **Clerk** (when configured).
-- Upon first sign-in, choose one of two workspace paths:
-  1. **Individual Agent**: View personal metrics, inspect pending organization invitations, accept/decline invites, and click any joined organization card to go **Online** and handle assigned tickets.
-  2. **Create Organization (Admin)**: Configure organization details and launch the Admin Console.
+```bash
+# 1. Install dependencies
+npm install
 
-### 2. Organization Admin View
-- **Dashboard Overview**: Real-time KPIs (`Open Tickets`, `Resolved Tickets`, `Average Response Time`, `Satisfaction Rate`) and active ticket queue with one-click agent assignment.
-- **Ticket Management**: Search and filter by status (`open`, `resolved`), priority (`low`, `medium`, `high`, `urgent`), and date range; assign agents, collaborate via internal notes, upload attachments, and resolve conversations.
-- **Agent Management**: Invite agents by email, inspect individual agent performance profiles, monitor live Online/Offline presence, and remove agents.
-- **Advanced Analytics**: Recharts visualizations for Ticket Volume trends (`opened` vs `resolved`), priority breakdown, SLA response/resolution times, and per-agent performance.
-- **Team Collaboration**: Real-time internal team chat channel with file attachments.
-- **Activity Logs**: Chronological audit log of who changed what and when.
-- **Embeddable Live Chat Widget**: Generate a ready-to-paste `<script>` tag and customize welcome message and accent color.
-
-### 3. Individual Agent View
-- **Profile & Metrics**: Personal details plus live calculated Average Response Time, Resolution Time, Resolution Rate, Ticket Volume, and CSAT.
-- **Org Invitations & Joined Orgs**: Accept or decline invitations; click any joined organization card to go online.
-- **Ticket Handling**: Reply in real time, attach screenshots/documents, invite additional org agents into the ticket chat, and change status (`Open` / `Resolved`). Marking a ticket `Resolved` ends the customer conversation and clears it from the active Agent Tickets queue.
-
-### 4. Support Seekers (Embeddable Live Chat Widget)
-Embed on any external website:
-```html
-<script src="https://YOUR_APP_URL/widget.js" data-org="ORGANIZATION_ID" async></script>
+# 2. Start the dev server
+npm run dev
 ```
-Visitors can open a ticket, upload screenshots/documents, chat live with agents over WebSockets, and submit a 1–5 CSAT rating once resolved.
 
----
+**Production build**
 
-## Screenshots
+```bash
+npm run build
+npm start
+```
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Admin Dashboard</strong><br /><br />
-      <img src="src/assets/images/dashboard.JPG" alt="PulseDesk admin dashboard" />
-    </td>
-    <td align="center" width="50%">
-      <strong>Ticket Workspace</strong><br /><br />
-      <img src="src/assets/images/tickets.JPG" alt="PulseDesk ticket workspace" />
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Analytics & Performance</strong><br /><br />
-      <img src="src/assets/images/analytics.JPG" alt="PulseDesk analytics dashboard" />
-    </td>
-    <td align="center" width="50%">
-      <strong>Embeddable Live Chat Widget</strong><br /><br />
-      <img src="src/assets/images/embeded%20Widget.JPG" alt="PulseDesk embeddable live chat widget" />
-    </td>
-  </tr>
-</table>
+### 🔧 Environment Variables
 
----
-
-## Environment Variables
+Create a `.env` file in the project root (for example, `New-Item .env` in PowerShell) and fill in the values below. The server loads it automatically.
 
 ```env
-# APP_URL: Public URL where PulseDesk is hosted
+# Public URL where PulseDesk is hosted
 APP_URL=
 
 # Database (MongoDB Atlas)
@@ -144,13 +215,20 @@ CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
 ```
 
-For local development, create a `.env` file in the project root (for example, `New-Item .env` in PowerShell) and fill in the values above. The server loads `.env` automatically. To enable Google sign-in, set both Google credentials and add `http://localhost:3000/api/auth/google/callback` as an authorized redirect URI in Google Cloud, then restart the server. Keep real credentials out of committed files.
+> [!IMPORTANT]
+> To enable Google sign-in, set both Google credentials and add `http://localhost:3000/api/auth/google/callback` as an authorized redirect URI in Google Cloud, then restart the server. Keep real credentials out of committed files.
 
-> **Note:** When `MONGODB_URI` or `CLOUDINARY_*` are omitted in local development, PulseDesk automatically persists data to `.pulsedesk-data/store.json` and uploaded files to `/uploads` with no sample/seed data injected.
+> [!NOTE]
+> **Zero-config local dev:** when `MONGODB_URI` or `CLOUDINARY_*` are omitted, PulseDesk automatically persists data to `.pulsedesk-data/store.json` and uploaded files to `/uploads`. No sample or seed data is injected.
 
 ---
 
-## Database Schema Documentation (MongoDB / Mongoose)
+## 🗄️ Database Schema
+
+<details>
+<summary><b>Click to expand MongoDB / Mongoose collections</b></summary>
+
+<br />
 
 | Collection | Key Fields | Purpose |
 |---|---|---|
@@ -163,66 +241,113 @@ For local development, create a `.env` file in the project root (for example, `N
 | `activitylogs` | `_id`, `orgId`, `actorId`, `actorName`, `actorRole`, `action`, `entityType`, `entityId`, `details`, `createdAt` | Audit trail of all workspace mutations |
 | `notifications` | `_id`, `userId`, `orgId`, `type`, `title`, `message`, `linkId`, `read`, `createdAt` | Real-time user alerts |
 
+</details>
+
 ---
 
-## REST API Documentation
+## 📡 REST API
 
 All authenticated endpoints accept either an `HttpOnly` session cookie or `Authorization: Bearer <jwt>`.
 
-### Authentication & Profile
-- `GET /api/auth/config` — Returns enabled auth providers (`googleOAuthEnabled`, `clerkEnabled`).
-- `POST /api/auth/register` — `{ name, email, password }` → Creates user & returns `{ user, token }`.
-- `POST /api/auth/login` — `{ email, password }` → Authenticates user & returns `{ user, token }`.
-- `POST /api/auth/logout` — Clears session cookie.
-- `GET /api/auth/me` — Returns current authenticated `{ user, token }`.
-- `GET /api/auth/google/url` — Returns Google OAuth consent URL.
-- `GET /api/auth/google/callback` — Exchanges OAuth code and establishes session.
-- `POST /api/auth/clerk` — `{ sessionId }` → Verifies Clerk session and issues PulseDesk JWT.
-- `PATCH /api/auth/profile` — Updates `{ name, bio, specialty, avatarUrl, accountMode }`.
-- `GET /api/agent/stats` — Returns personal agent performance metrics across joined orgs.
+<details>
+<summary><b>🔐 Authentication & Profile</b></summary>
 
-### Organizations & Invitations
-- `GET /api/orgs` — Lists organizations where user is admin or member.
-- `POST /api/orgs` — `{ name, supportEmail, websiteUrl, welcomeMessage, accentColor }` → Creates org & sets user as admin.
-- `GET /api/orgs/:orgId` — Returns org details with live member online status.
-- `PATCH /api/orgs/:orgId` — Admin updates org/widget settings.
-- `DELETE /api/orgs/:orgId/members/:memberId` — Admin removes an agent from the organization.
-- `GET /api/invitations/me` — Lists invitations for the current user's email.
-- `GET /api/orgs/:orgId/invitations` — Admin lists sent org invitations.
-- `POST /api/orgs/:orgId/invitations` — Admin `{ email }` invites an agent.
-- `POST /api/invitations/:invId/respond` — `{ action: 'accept' | 'decline' }`.
+<br />
 
-### Tickets & Messaging
-- `GET /api/orgs/:orgId/tickets` — Query filters: `status`, `priority`, `search`, `fromDate`, `toDate`, `scope=agent_assigned`.
-- `POST /api/orgs/:orgId/tickets` — Creates a ticket from the internal portal.
-- `GET /api/tickets/:ticketId` — Fetches ticket metadata and full message history.
-- `PATCH /api/tickets/:ticketId` — Updates `{ assignedAgentId, priority, status }`. Resolving ends conversation & logs audit event.
-- `POST /api/tickets/:ticketId/invite-agent` — `{ agentId }` adds another org agent to the ticket chat.
-- `POST /api/tickets/:ticketId/messages` — `{ body, attachments, isInternal }` sends a reply or internal note.
+| Method | Endpoint | Description |
+|:--|:--|:--|
+| `GET` | `/api/auth/config` | Returns enabled auth providers (`googleOAuthEnabled`, `clerkEnabled`) |
+| `POST` | `/api/auth/register` | `{ name, email, password }`. Creates user & returns `{ user, token }` |
+| `POST` | `/api/auth/login` | `{ email, password }`. Authenticates user & returns `{ user, token }` |
+| `POST` | `/api/auth/logout` | Clears session cookie |
+| `GET` | `/api/auth/me` | Returns current authenticated `{ user, token }` |
+| `GET` | `/api/auth/google/url` | Returns Google OAuth consent URL |
+| `GET` | `/api/auth/google/callback` | Exchanges OAuth code and establishes session |
+| `POST` | `/api/auth/clerk` | `{ sessionId }`. Verifies Clerk session and issues PulseDesk JWT |
+| `PATCH` | `/api/auth/profile` | Updates `{ name, bio, specialty, avatarUrl, accountMode }` |
+| `GET` | `/api/agent/stats` | Returns personal agent performance metrics across joined orgs |
 
-### Team Chat, Analytics, Activity & Uploads
-- `GET /api/orgs/:orgId/team-messages` — Fetches internal team chat history.
-- `POST /api/orgs/:orgId/team-messages` — `{ body, attachments }` posts to internal team chat.
-- `GET /api/orgs/:orgId/analytics` — Computes live ticket volume, response/resolution SLA, CSAT, and per-agent breakdown.
-- `GET /api/orgs/:orgId/activity` — Lists organization audit logs.
-- `GET /api/notifications` & `POST /api/notifications/read` — Fetches and marks notifications read.
-- `POST /api/upload` — `multipart/form-data` (`file`) uploads screenshot/document via Cloudinary or local storage.
+</details>
 
-### Public Embeddable Widget Endpoints
-- `GET /widget.js` — Serves standalone JavaScript widget loader.
-- `GET /api/widget/org/:orgId` — Public org widget configuration & online agent count.
-- `POST /api/widget/org/:orgId/tickets` — Support seeker creates a ticket and receives `{ ticket, messages, customerToken }`.
-- `GET /api/widget/tickets/:ticketId` — Requires `x-customer-token` header; returns public ticket thread.
-- `POST /api/widget/tickets/:ticketId/messages` — Requires `x-customer-token`; sends customer message.
-- `POST /api/widget/tickets/:ticketId/csat` — Requires `x-customer-token`; `{ score, feedback }` records CSAT rating.
+<details>
+<summary><b>🏢 Organizations & Invitations</b></summary>
+
+<br />
+
+| Method | Endpoint | Description |
+|:--|:--|:--|
+| `GET` | `/api/orgs` | Lists organizations where user is admin or member |
+| `POST` | `/api/orgs` | `{ name, supportEmail, websiteUrl, welcomeMessage, accentColor }`. Creates org & sets user as admin |
+| `GET` | `/api/orgs/:orgId` | Returns org details with live member online status |
+| `PATCH` | `/api/orgs/:orgId` | Admin updates org/widget settings |
+| `DELETE` | `/api/orgs/:orgId/members/:memberId` | Admin removes an agent from the organization |
+| `GET` | `/api/invitations/me` | Lists invitations for the current user's email |
+| `GET` | `/api/orgs/:orgId/invitations` | Admin lists sent org invitations |
+| `POST` | `/api/orgs/:orgId/invitations` | Admin `{ email }` invites an agent |
+| `POST` | `/api/invitations/:invId/respond` | `{ action: 'accept' \| 'decline' }` |
+
+</details>
+
+<details>
+<summary><b>🎫 Tickets & Messaging</b></summary>
+
+<br />
+
+| Method | Endpoint | Description |
+|:--|:--|:--|
+| `GET` | `/api/orgs/:orgId/tickets` | Query filters: `status`, `priority`, `search`, `fromDate`, `toDate`, `scope=agent_assigned` |
+| `POST` | `/api/orgs/:orgId/tickets` | Creates a ticket from the internal portal |
+| `GET` | `/api/tickets/:ticketId` | Fetches ticket metadata and full message history |
+| `PATCH` | `/api/tickets/:ticketId` | Updates `{ assignedAgentId, priority, status }`. Resolving ends conversation & logs audit event |
+| `POST` | `/api/tickets/:ticketId/invite-agent` | `{ agentId }` adds another org agent to the ticket chat |
+| `POST` | `/api/tickets/:ticketId/messages` | `{ body, attachments, isInternal }` sends a reply or internal note |
+
+</details>
+
+<details>
+<summary><b>💬 Team Chat, Analytics, Activity & Uploads</b></summary>
+
+<br />
+
+| Method | Endpoint | Description |
+|:--|:--|:--|
+| `GET` | `/api/orgs/:orgId/team-messages` | Fetches internal team chat history |
+| `POST` | `/api/orgs/:orgId/team-messages` | `{ body, attachments }` posts to internal team chat |
+| `GET` | `/api/orgs/:orgId/analytics` | Computes live ticket volume, response/resolution SLA, CSAT, and per-agent breakdown |
+| `GET` | `/api/orgs/:orgId/activity` | Lists organization audit logs |
+| `GET` | `/api/notifications` | Fetches notifications |
+| `POST` | `/api/notifications/read` | Marks notifications read |
+| `POST` | `/api/upload` | `multipart/form-data` (`file`). Uploads screenshot/document via Cloudinary or local storage |
+
+</details>
+
+<details>
+<summary><b>🌐 Public Embeddable Widget Endpoints</b></summary>
+
+<br />
+
+| Method | Endpoint | Description |
+|:--|:--|:--|
+| `GET` | `/widget.js` | Serves standalone JavaScript widget loader |
+| `GET` | `/api/widget/org/:orgId` | Public org widget configuration & online agent count |
+| `POST` | `/api/widget/org/:orgId/tickets` | Support seeker creates a ticket and receives `{ ticket, messages, customerToken }` |
+| `GET` | `/api/widget/tickets/:ticketId` | Requires `x-customer-token` header. Returns public ticket thread |
+| `POST` | `/api/widget/tickets/:ticketId/messages` | Requires `x-customer-token`. Sends customer message |
+| `POST` | `/api/widget/tickets/:ticketId/csat` | Requires `x-customer-token`. `{ score, feedback }` records CSAT rating |
+
+</details>
 
 ---
 
-## WebSocket (Socket.IO) Event Documentation
+## 🔌 WebSocket Events (Socket.IO)
 
-Clients authenticate during handshake via `auth: { token }` (staff) or `auth: { customerToken }` (widget visitors).
+Clients authenticate during the handshake via `auth: { token }` (staff) or `auth: { customerToken }` (widget visitors).
 
-### Client → Server Events
+<details>
+<summary><b>⬆️ Client → Server</b></summary>
+
+<br />
+
 | Event | Payload | Description |
 |---|---|---|
 | `org:join` | `{ orgId, goOnline }` | Joins `org:${orgId}` and `team:${orgId}` rooms; marks agent online if `goOnline !== false` |
@@ -231,7 +356,13 @@ Clients authenticate during handshake via `auth: { token }` (staff) or `auth: { 
 | `ticket:leave` | `{ ticketId }` | Leaves ticket conversation room |
 | `ticket:typing` | `{ ticketId, senderName, isTyping }` | Broadcasts typing state to other participants in the ticket room |
 
-### Server → Client Events
+</details>
+
+<details>
+<summary><b>⬇️ Server → Client</b></summary>
+
+<br />
+
 | Event | Room | Payload |
 |---|---|---|
 | `org:presence` | `org:${orgId}` | `{ orgId, onlineUserIds: string[] }` |
@@ -246,18 +377,14 @@ Clients authenticate during handshake via `auth: { token }` (staff) or `auth: { 
 | `activity:logged` | `org:${orgId}` | New `ActivityLog` entry |
 | `notification:new` | `user:${userId}` | New `AppNotification` alert |
 
+</details>
+
 ---
 
-## Running Locally
+<div align="center">
 
-```bash
-npm install
-npm run dev
-```
+<img src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:6366F1,50:8B5CF6,100:06B6D4&section=footer" alt="" width="100%" />
 
-Build for production:
+**Built with ❤️ for support teams who move fast.**
 
-```bash
-npm run build
-npm start
-```
+</div>

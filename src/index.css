@@ -15,6 +15,82 @@
   }
 }
 
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+html[data-theme='dark'] body {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] [class~='bg-white'],
+html[data-theme='dark'] [class~='bg-white/90'] {
+  background-color: #111827 !important;
+}
+
+html[data-theme='dark'] [class*='bg-slate-50'] {
+  background-color: #1f2937 !important;
+}
+
+html[data-theme='dark'] [class*='bg-slate-100'],
+html[data-theme='dark'] [class*='bg-slate-200'] {
+  background-color: #374151 !important;
+}
+
+html[data-theme='dark'] [class*='bg-purple-50'] {
+  background-color: #211a31 !important;
+}
+
+html[data-theme='dark'] [class*='bg-purple-100'] {
+  background-color: #302541 !important;
+}
+
+html[data-theme='dark'] [class*='from-purple-50'][class*='via-white'],
+html[data-theme='dark'] [class*='from-white'][class*='via-purple-50'] {
+  background-color: #0b1120 !important;
+  background-image: none !important;
+}
+
+html[data-theme='dark'] [class*='text-slate-900'],
+html[data-theme='dark'] [class*='text-black'] {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] [class*='text-slate-700'] {
+  color: #d1d5db !important;
+}
+
+html[data-theme='dark'] [class*='text-slate-600'],
+html[data-theme='dark'] [class*='text-slate-500'] {
+  color: #aab4c3 !important;
+}
+
+html[data-theme='dark'] [class*='text-purple-950'],
+html[data-theme='dark'] [class*='text-purple-900'],
+html[data-theme='dark'] [class*='text-purple-800'] {
+  color: #e9d5ff !important;
+}
+
+html[data-theme='dark'] [class*='text-purple-700'],
+html[data-theme='dark'] [class*='text-purple-600'] {
+  color: #c4b5fd !important;
+}
+
+html[data-theme='dark'] [class*='border-purple-100'],
+html[data-theme='dark'] [class*='border-purple-200'],
+html[data-theme='dark'] [class*='border-purple-300'],
+html[data-theme='dark'] [class*='border-slate-100'],
+html[data-theme='dark'] [class*='border-slate-200'] {
+  border-color: #374151 !important;
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] textarea,
+html[data-theme='dark'] select {
+  color-scheme: dark;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
