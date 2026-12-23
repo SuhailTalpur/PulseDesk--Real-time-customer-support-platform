@@ -3,6 +3,7 @@ import { ArrowRight, Lock, Mail, MessageSquare, ShieldCheck, User as UserIcon } 
 import { api } from '../lib/api';
 import { usePulseStore } from '../store/usePulseStore';
 import { User } from '../types';
+import logo from '../assets/images/logo.png';
 
 export const AuthView: React.FC = () => {
   const { authConfig, setSession, fetchOrgs, fetchInvitations, fetchNotifications, fetchAgentStats } =
@@ -88,11 +89,9 @@ export const AuthView: React.FC = () => {
 
       <header className="relative z-10 border-b border-purple-100/70 bg-white/65 px-5 py-4 backdrop-blur-xl sm:px-8">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-8">
-          <div className="flex shrink-0 items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-violet-700 text-white shadow-lg shadow-purple-600/20">
-              <MessageSquare className="h-5 w-5" />
-            </div>
-            <span className="text-lg font-bold tracking-tight text-slate-900">PulseDesk</span>
+          <div className="flex shrink-0 items-center gap-2">
+            <img src={logo} alt="" className="h-10 w-10 object-contain" />
+            <span className="text-2xl font-extrabold bg-gradient-to-r from-purple-900 to-purple-700 bg-clip-text text-transparent">PulseDesk</span>
           </div>
           <div className="hidden items-center gap-2 text-sm font-medium text-slate-500 sm:flex">
             <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.12)]" />
@@ -116,7 +115,7 @@ export const AuthView: React.FC = () => {
                 </span>
               </h1>
               <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                Real-time ticketing, team collaboration, and live customer chat—all in one calm, connected workspace.
+                Real-time ticketing, team collaboration, and live customer chat all in one calm, connected workspace.
                 Sign in as an administrator or join your team as an agent.
               </p>
             </div>
@@ -135,7 +134,7 @@ export const AuthView: React.FC = () => {
                 <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700 transition-colors group-hover:bg-violet-600 group-hover:text-white">
                   <MessageSquare className="h-5 w-5" />
                 </div>
-                <h3 className="text-sm font-semibold text-slate-900">For organization admins</h3>
+                <h3 className="text-sm font-semibold text-slate-900">For organizations</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   Manage your team, monitor service quality, and bring support to your website.
                 </p>
@@ -162,9 +161,6 @@ export const AuthView: React.FC = () => {
 
                 <div className="relative mb-7 flex items-start justify-between gap-4 border-b border-purple-100/80 pb-5">
                   <div>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-purple-600">
-                      Welcome to PulseDesk
-                    </p>
                     <h2 className="text-2xl font-bold tracking-tight text-slate-950">
                       {mode === 'login' ? 'Sign in to your account' : 'Create your account'}
                     </h2>
@@ -186,11 +182,10 @@ export const AuthView: React.FC = () => {
                       setMode('login');
                       setError(null);
                     }}
-                    className={`flex-1 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
-                      mode === 'login'
+                    className={`flex-1 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all duration-200 whitespace-nowrap ${mode === 'login'
                         ? 'bg-white text-purple-800 shadow-sm ring-1 ring-purple-100'
                         : 'text-slate-500 hover:text-purple-800'
-                    }`}
+                      }`}
                   >
                     Sign In
                   </button>
@@ -200,11 +195,10 @@ export const AuthView: React.FC = () => {
                       setMode('register');
                       setError(null);
                     }}
-                    className={`flex-1 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
-                      mode === 'register'
+                    className={`flex-1 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all duration-200 whitespace-nowrap ${mode === 'register'
                         ? 'bg-white text-purple-800 shadow-sm ring-1 ring-purple-100'
                         : 'text-slate-500 hover:text-purple-800'
-                    }`}
+                      }`}
                   >
                     Create Account
                   </button>
@@ -295,8 +289,8 @@ export const AuthView: React.FC = () => {
                   onClick={handleGoogleSignIn}
                   className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-purple-200 bg-white/80 px-4 py-3 text-sm font-semibold text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:border-purple-300 hover:bg-purple-50/70 hover:text-purple-900 hover:shadow-md hover:shadow-purple-950/[0.05] focus:outline-none focus:ring-4 focus:ring-purple-500/10"
                 >
-                  <ShieldCheck className="h-4 w-4 text-purple-600" />
-                  <span>Continue with Google OAuth</span>
+                  <GoogleplusIcon className="h-6 w-6 text-purple-600" />
+                  <span>Continue with Google</span>
                 </button>
 
                 <p className="mt-5 text-center text-[11px] leading-relaxed text-slate-400">
@@ -310,3 +304,9 @@ export const AuthView: React.FC = () => {
     </div>
   );
 };
+
+export const GoogleplusIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 20 20" {...props}>
+    <path fill="currentColor" fillRule="evenodd" d="M17.6 8.5h-7.5v3h4.4c-.4 2.1-2.3 3.5-4.4 3.4c-2.6-.1-4.6-2.1-4.7-4.7c-.1-2.7 2-5 4.7-5.1c1.1 0 2.2.4 3.1 1.2l2.3-2.2C14.1 2.7 12.1 2 10.2 2c-4.4 0-8 3.6-8 8s3.6 8 8 8c4.6 0 7.7-3.2 7.7-7.8c-.1-.6-.1-1.1-.3-1.7" clipRule="evenodd"/>
+  </svg>
+);
