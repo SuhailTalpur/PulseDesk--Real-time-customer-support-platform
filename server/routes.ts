@@ -9,6 +9,7 @@ import {
   requireAuth,
   setSessionCookie,
   signAuthToken,
+  verifyAuthToken,
   verifyPassword,
 } from './auth.ts';
 import { db, sanitizeUser } from './db.ts';
@@ -32,6 +33,10 @@ function getRequestOrigin(req: Request): string {
   const proto = (req.headers['x-forwarded-proto'] as string) || req.protocol || 'http';
   const host = (req.headers['x-forwarded-host'] as string) || req.headers.host || 'localhost:3000';
   return `${proto}://${host}`;
+}
+
+function getFrontendOrigin(req: Request): string {
+  return process.env.FRONTEND_URL?.trim().replace(/\/$/, '') || getRequestOrigin(req);
 }
 
 function isValidEmail(email: string): boolean {
@@ -181,6 +186,24 @@ export function createApiRouter() {
     res.json({ ok: true });
   });
 
+  router.post('/auth/session', async (req, res) => {
+    const token = sanitizeString(req.body?.token, 4096);
+    const payload = verifyAuthToken(token);
+    if (!payload) {
+      res.status(401).json({ error: 'Invalid or expired session token.' });
+      return;
+    }
+
+    const user = await db.findUserById(payload.userId);
+    if (!user || user.email !== payload.email) {
+      res.status(401).json({ error: 'Session user was not found.' });
+      return;
+    }
+
+    setSessionCookie(res, token);
+    res.json({ user: sanitizeUser(user), token });
+  });
+
   router.get('/auth/me', requireAuth, (req: AuthedRequest, res) => {
     res.json({ user: sanitizeUser(req.authUser!), token: req.authToken });
   });
@@ -213,6 +236,7 @@ export function createApiRouter() {
     }
 
     const origin = getRequestOrigin(req);
+    const frontendOrigin = getFrontendOrigin(req);
     const redirectUri = `${origin}/api/auth/google/callback`;
     const client = getGoogleOAuthClient(redirectUri);
     if (!client) {
@@ -266,10 +290,10 @@ export function createApiRouter() {
     </div>
     <script>
       if (window.opener) {
-        window.opener.postMessage({ type: 'pulsedesk-oauth-success' }, '${origin}');
+        window.opener.postMessage({ type: 'pulsedesk-oauth-success', token: ${JSON.stringify(token)} }, ${JSON.stringify(frontendOrigin)});
         window.close();
       } else {
-        window.location.href = '/';
+        window.location.href = ${JSON.stringify(`${frontendOrigin}/`)};
       }
     </script>
   </body>

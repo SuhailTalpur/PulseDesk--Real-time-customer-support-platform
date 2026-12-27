@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Lock, Mail, MessageSquare, ShieldCheck, User as UserIcon } from 'lucide-react';
-import { api } from '../lib/api';
+import { api, BACKEND_URL } from '../lib/api';
 import { usePulseStore } from '../store/usePulseStore';
 import { User } from '../types';
 import logo from '../assets/images/logo.png';
@@ -19,12 +19,14 @@ export const AuthView: React.FC = () => {
 
   useEffect(() => {
     const onMessage = async (event: MessageEvent) => {
-      if (event.origin !== window.location.origin) return;
+      if (event.origin !== BACKEND_URL) return;
       if (event.data?.type === 'pulsedesk-oauth-success') {
         setLoading(true);
         try {
-          const meRes = await api.get<{ user: User; token: string }>('/auth/me');
-          setSession(meRes.data.user, meRes.data.token);
+          const sessionRes = await api.post<{ user: User; token: string }>('/auth/session', {
+            token: event.data.token,
+          });
+          setSession(sessionRes.data.user, sessionRes.data.token);
           await Promise.all([fetchOrgs(), fetchInvitations(), fetchNotifications(), fetchAgentStats()]);
         } catch {
           setError('Failed to complete Google sign-in.');

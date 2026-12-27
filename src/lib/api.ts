@@ -1,5 +1,7 @@
 import axios from 'axios';
 
+export const BACKEND_URL = (import.meta.env.VITE_API_URL?.trim() || window.location.origin).replace(/\/+$/, '');
+
 let inMemoryToken: string | null = null;
 
 export function setApiToken(token: string | null) {
@@ -11,7 +13,7 @@ export function getApiToken(): string | null {
 }
 
 export const api = axios.create({
-  baseURL: '/api',
+  baseURL: `${BACKEND_URL}/api`,
   withCredentials: true,
   headers: {
     'X-Requested-With': 'PulseDesk',

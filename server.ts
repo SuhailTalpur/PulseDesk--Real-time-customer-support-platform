@@ -40,7 +40,7 @@ async function startServer() {
   // Standalone embeddable live chat script
   app.get('/widget.js', (req, res) => {
     const baseUrl =
-      process.env.APP_URL?.trim().replace(/\/$/, '') ||
+      process.env.FRONTEND_URL?.trim().replace(/\/$/, '') ||
       `${(req.headers['x-forwarded-proto'] as string) || req.protocol}://${
         (req.headers['x-forwarded-host'] as string) || req.headers.host
       }`;

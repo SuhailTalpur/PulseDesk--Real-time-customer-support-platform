@@ -196,8 +196,11 @@ npm start
 Create a `.env` file in the project root (for example, `New-Item .env` in PowerShell) and fill in the values below. The server loads it automatically.
 
 ```env
-# Public URL where PulseDesk is hosted
+# Public backend URL (Render service URL)
 APP_URL=
+
+# Public frontend URL (Vercel deployment URL)
+FRONTEND_URL=
 
 # Database (MongoDB Atlas)
 MONGODB_URI=
@@ -215,8 +218,10 @@ CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
 ```
 
+For the Vercel project, set `VITE_API_URL` to the public backend URL (the same value as `APP_URL`) and redeploy. The frontend defaults to its own origin when `VITE_API_URL` is unset.
+
 > [!IMPORTANT]
-> To enable Google sign-in, set both Google credentials and add `http://localhost:3000/api/auth/google/callback` as an authorized redirect URI in Google Cloud, then restart the server. Keep real credentials out of committed files.
+> To enable Google sign-in in production, add `https://YOUR_BACKEND_URL/api/auth/google/callback` as an authorized redirect URI in Google Cloud. Keep real credentials out of committed files.
 
 > [!NOTE]
 > **Zero-config local dev:** when `MONGODB_URI` or `CLOUDINARY_*` are omitted, PulseDesk automatically persists data to `.pulsedesk-data/store.json` and uploaded files to `/uploads`. No sample or seed data is injected.

@@ -31,7 +31,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { api } from '../lib/api';
+import { api, BACKEND_URL } from '../lib/api';
 import { usePulseStore } from '../store/usePulseStore';
 import { AgentPerformanceStats, Invitation, Organization, TicketPriority } from '../types';
 import { TicketConversationPanel } from './TicketConversationPanel';
@@ -148,7 +148,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const activeTicket = tickets.find((t) => t.id === activeTicketId) || null;
   const openTicketsList = tickets.filter((t) => t.status === 'open');
 
-  const embedSnippet = `<script src="${window.location.origin}/widget.js" data-org="${org.id}" data-accent="${accentColor}" async></script>`;
+  const embedSnippet = `<script src="${BACKEND_URL}/widget.js" data-org="${org.id}" data-accent="${accentColor}" async></script>`;
 
   const handleCreateTicket = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { io, Socket } from 'socket.io-client';
-import { api, setApiToken } from '../lib/api';
+import { api, BACKEND_URL, setApiToken } from '../lib/api';
 import {
   ActivityLog,
   AppNotification,
@@ -140,7 +140,7 @@ export const usePulseStore = create<PulseState>((set, get) => {
       existing.disconnect();
     }
 
-    const socket = io({
+    const socket = io(BACKEND_URL, {
       auth: { token },
       transports: ['websocket', 'polling'],
     });

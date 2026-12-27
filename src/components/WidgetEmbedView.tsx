@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { FileText, MessageSquare, Paperclip, Send, Star, X } from 'lucide-react';
-import { api } from '../lib/api';
+import { api, BACKEND_URL } from '../lib/api';
 import { Attachment, Ticket, TicketMessage, TicketPriority } from '../types';
 
 interface WidgetOrgInfo {
@@ -67,7 +67,7 @@ export const WidgetEmbedView: React.FC<WidgetEmbedViewProps> = ({ orgId, onClose
 
   useEffect(() => {
     if (!ticket || !customerToken) return;
-    const sock = io({
+    const sock = io(BACKEND_URL, {
       auth: { customerToken },
       transports: ['websocket', 'polling'],
     });
